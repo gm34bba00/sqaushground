@@ -40,7 +40,21 @@ section{scroll-margin-top:84px}
 .main-nav a{border-bottom:3px solid transparent}
 .main-nav a:hover{border-bottom-color:#B9CDEE}
 .main-nav a[aria-current]{color:#2F55A4!important;font-weight:700;border-bottom-color:#2F55A4}
-.paged #top>div{min-height:calc(100vh - 200px);justify-content:center}
+.paged #top>div{padding-top:44px!important;padding-bottom:44px!important;gap:16px!important}
+/* 메인 화면 요약: 처음 오셨나요 + 코치진 (자바스크립트가 꺼져 있으면 아래에 전체 내용이 있으므로 숨김) */
+html:not(.paged) #welcome{display:none}
+#welcome{background:#EEF4FD}
+#welcome>div{max-width:1200px;margin:0 auto;padding:28px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px}
+#welcome .card{background:#ffffff;border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:14px}
+#welcome h2{margin:0;font-size:24px!important;font-weight:900;line-height:1.3}
+#welcome p,#welcome ul{margin:0;font-size:15px;line-height:1.6;color:#3A4E73}
+#welcome ul{padding-left:18px}
+#welcome .more{margin-top:auto;font-size:15px;font-weight:700;text-decoration:none}
+#welcome .coaches{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#welcome .coach{display:flex;gap:14px;align-items:center}
+#welcome .coach img{flex:none;width:96px;height:116px;object-fit:cover;object-position:top;border-radius:14px;border:1px solid #DCE6F5}
+#welcome .coach strong{display:block;font-size:17px;color:#0E2A5C}
+#welcome .coach p{font-size:14px}
 .pager{display:none}
 .paged .pager{display:block;background:#ffffff;border-top:1px solid #DCE6F5}
 .pager>div{max-width:1200px;margin:0 auto;padding:24px;display:flex;justify-content:space-between;gap:12px}
@@ -53,7 +67,13 @@ section{scroll-margin-top:84px}
   .main-nav{order:3;width:100%;display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px!important;font-size:14px!important}
   .main-nav a{padding:9px 2px!important;text-align:center;border:0;border-radius:10px;background:#EEF4FD;white-space:nowrap;letter-spacing:-.02em}
   .main-nav a[aria-current]{background:#2F55A4;color:#ffffff!important}
-  .paged #top>div{min-height:calc(100vh - 380px)}
+  .paged #top>div{padding-top:32px!important;padding-bottom:32px!important}
+  #welcome>div{grid-template-columns:minmax(0,1fr);padding:16px!important;gap:12px}
+  #welcome .card{padding:20px}
+  #welcome h2{font-size:22px!important}
+  #welcome .coaches{gap:12px}
+  #welcome .coach{flex-direction:column;align-items:flex-start;gap:10px}
+  #welcome .coach img{width:100%;height:150px;object-position:50% 10%}
   .pager>div{padding:16px}
   .pager a{flex:1 1 0;padding:12px 16px;font-size:15px}
   .site-header{position:static}
@@ -172,6 +192,36 @@ section{scroll-margin-top:84px}
       <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px;">
         <a href="https://naver.me/x3HdY9GS" target="_blank" rel="noopener" style="background: #C2413F; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 999px;">체험 레슨 신청</a>
         <a href="#programs" style="background: #ffffff; color: #0E2A5C; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 999px;">프로그램·가격 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 메인 화면 요약: 처음 오셨나요 + 코치진 -->
+  <section id="welcome">
+    <div>
+      <div class="card">
+        <h2>처음 오셨나요?</h2>
+        <p>체험 레슨에서 라켓 잡는 법부터 차근차근 알려드려요.</p>
+        <ul>
+          <li>준비물은 실내 운동화와 편한 운동복</li>
+          <li>라켓은 센터에서 빌려드려요</li>
+          <li>체험 후 맞는 반을 코치와 함께 정해요</li>
+        </ul>
+        <a class="more" href="#first">처음 오신 분 안내 보기 →</a>
+      </div>
+      <div class="card">
+        <h2>코치진 소개</h2>
+        <div class="coaches">
+          <div class="coach">
+            <img src="images/coach-kim.jpg" alt="김창하 헤드코치">
+            <p><strong>김창하 헤드코치</strong>現 강원도 스쿼시 대표 선수<br>지도 경력 12년</p>
+          </div>
+          <div class="coach">
+            <img src="images/coach-oh.jpg" alt="오교원 수석코치">
+            <p><strong>오교원 수석코치</strong>現 스쿼시 연맹 소속 심판<br>청소년·개인·소규모 그룹</p>
+          </div>
+        </div>
+        <a class="more" href="#coaches">코치 자세히 보기 →</a>
       </div>
     </div>
   </section>
@@ -526,7 +576,7 @@ section{scroll-margin-top:84px}
   (function(){
     // 페이지 순서. ids의 섹션들이 한 페이지에 함께 보인다. 섹션을 새로 만들면 여기에도 추가할 것.
     var PAGES=[
-      {name:'홈',ids:['top']},
+      {name:'홈',ids:['top','welcome']},
       {name:'센터 소개',ids:['about','facility']},
       {name:'처음 오셨나요?',ids:['first']},
       {name:'프로그램·가격',ids:['programs']},
